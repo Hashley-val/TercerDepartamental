@@ -87,8 +87,91 @@ public class TercerDepartamental
 
     private static void ejecutarMenu()
     {
+        int opcion;
+        int opcionMostrarCalif = numMaterias + 2;
+        int opcionMostrarProm = numMaterias + 3;
+        int opcionOrdenar = numMaterias + 4;
+        int opcionSalir = numMaterias + 5;
+
+        do
+        {
+            System.out.println("========================================");
+            System.out.println("SISTEMA DE CALIFICACIONES");
+            System.out.println("1. Capturar alumnos");
+
+            for (int j = 0; j < numMaterias; j++)
+            {
+                System.out.println((j + 2) + ". Capturar calificaciones de " + materias[j]);
+            }
+
+            System.out.println(opcionMostrarCalif + ". Mostrar calificaciones");
+            System.out.println(opcionMostrarProm + ". Mostrar promedios por alumno");
+            System.out.println(opcionOrdenar + ". Ordenar alumnos por promedio");
+            System.out.println(opcionSalir + ". Salir");
+            System.out.println("========================================");
+            System.out.print("Selecciona una opción: ");
+            System.out.println(" ");
+
+            opcion = leerEntero();
+            System.out.println();
+
+            if (opcion == 1)
+            {
+                capturarAlumnos();
+            }
+            else if (opcion >= 2 && opcion <= numMaterias + 1)
+            {
+                int indiceMateria = opcion - 2;
+                capturarCalificaciones(indiceMateria);
+            }
+            else if (opcion == opcionMostrarCalif)
+            {
+                mostrarCalificaciones();
+            }
+            else if (opcion == opcionMostrarProm)
+            {
+                mostrarPromedios();
+            }
+            else if (opcion == opcionOrdenar)
+            {
+                ordenarPorBurbuja();
+            }
+            else if (opcion == opcionSalir)
+            {
+                System.out.println("Saliendo del sistema");
+            }
+            else
+            {
+                System.out.println("Opción no válida. Intenta de nuevo.");
+            }
+
+        }
+        while (opcion != opcionSalir);
+    }
+
+    private static void ordenarPorBurbuja()
+    {
 
     }
 
+    private static void mostrarPromedios()
+    {
+
+    }
+
+    private static void mostrarCalificaciones()
+    {
+
+    }
+
+    private static void capturarCalificaciones(int indiceMateria)
+    {
+
+    }
+
+    private static void capturarAlumnos()
+    {
+
+    }
 
 }
